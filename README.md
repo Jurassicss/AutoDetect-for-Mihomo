@@ -60,7 +60,7 @@ docker compose up --build -d
 docker compose exec autodetect autodetect status
 ```
 
-Настройте HTTPS reverse proxy по [инструкции развёртывания](deploy/README.md). Публичными должны быть DoH и `/rules/`; административный API остаётся на loopback. Установка в systemd, TLS, обновление существующей БД и резервные копии описаны там же.
+Настройте HTTPS reverse proxy по [инструкции развёртывания](deploy/README.md). Публичными должны быть DoH и `/rules/`; административный API остаётся на loopback. TLS, обновление существующей БД и резервные копии описаны там же. Для самостоятельной установки бинарника доступны [шаблоны systemd](deploy/systemd/).
 
 ## Шаг 2. Подключить правила в Mihomo
 

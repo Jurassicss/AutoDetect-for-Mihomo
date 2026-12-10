@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew AutoDetect IP certificate
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/autodetect-renew-cert
+TimeoutStartSec=20min

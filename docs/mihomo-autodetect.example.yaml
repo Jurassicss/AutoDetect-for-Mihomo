@@ -1,0 +1,41 @@
+# Фрагмент для добавления к существующей подписке Mihomo / Clash Meta.
+# Это не полный VPN-профиль: proxies/proxy-groups остаются вашими.
+# Замените dns.example.com и REPLACE_WITH_DOH_TOKEN.
+# Сохраните текущие локальные зоны и DNS-политики при объединении.
+dns:
+  enable: true
+  enhanced-mode: redir-host
+  ipv6: false
+  respect-rules: false
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - "https://dns.example.com/dns-query/REPLACE_WITH_DOH_TOKEN"
+  direct-nameserver:
+    - "https://dns.example.com/dns-query/REPLACE_WITH_DOH_TOKEN"
+  direct-nameserver-follow-policy: true
+  nameserver-policy:
+    "+.local": [system]
+    "+.lan": [system]
+    "+.home": [system]
+    "+.home.arpa": [system]
+    "+.in-addr.arpa": [system]
+    "+.ip6.arpa": [system]
+    "dns.example.com": ["https://1.1.1.1/dns-query"]
+  proxy-server-nameserver:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+rule-providers:
+  autodetect-domains:
+    type: http
+    behavior: domain
+    format: yaml
+    url: "https://dns.example.com/rules/proxy-domains.yaml"
+    path: ./rules/autodetect-domains.yaml
+    interval: 300
+# Вставьте эту строку в ВАШ существующий rules перед завершающим MATCH.
+# PROXY должна быть существующей группой с рабочим VPN; подставьте своё имя.
+# Локальные DIRECT-исключения оставьте выше. Собственный MATCH сохраните.
+rules:
+  - RULE-SET,autodetect-domains,PROXY

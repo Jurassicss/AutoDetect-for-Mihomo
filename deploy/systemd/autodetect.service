@@ -1,0 +1,24 @@
+[Unit]
+Description=AutoDetect DNS and rule service
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=autodetect
+Group=autodetect
+EnvironmentFile=/etc/autodetect/service.env
+WorkingDirectory=/var/lib/autodetect
+ExecStart=/opt/autodetect/autodetect -config /etc/autodetect/config.yaml serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/autodetect
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

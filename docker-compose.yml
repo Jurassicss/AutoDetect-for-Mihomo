@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: autodetect
+      POSTGRES_USER: autodetect
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autodetect"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  autodetect:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      AUTODETECT_DOH_TOKEN: ${AUTODETECT_DOH_TOKEN:?set AUTODETECT_DOH_TOKEN}
+      AUTODETECT_ADMIN_TOKEN: ${AUTODETECT_ADMIN_TOKEN:?set AUTODETECT_ADMIN_TOKEN}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - rules:/app/data
+      - backups:/app/backups
+    ports:
+      - "127.0.0.1:18080:8080"
+    command: ["serve"]
+volumes:
+  pgdata:
+  rules:
+  backups:

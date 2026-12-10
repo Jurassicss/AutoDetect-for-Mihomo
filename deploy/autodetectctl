@@ -1,0 +1,11 @@
+#!/bin/sh
+# Local operator entry point. Never prints the contents of the environment file.
+set -eu
+if [ "$(id -u)" -ne 0 ]; then
+    echo "run with sudo" >&2
+    exit 1
+fi
+set -a
+. /etc/autodetect/service.env
+set +a
+exec /opt/autodetect/autodetect -config /etc/autodetect/config.yaml "$@"

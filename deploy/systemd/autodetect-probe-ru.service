@@ -1,0 +1,23 @@
+[Unit]
+Description=AutoDetect Russian probe (Timeweb)
+After=network-online.target autodetect.service
+Wants=network-online.target
+Wants=autodetect.service
+
+[Service]
+Type=simple
+User=autodetect
+Group=autodetect
+EnvironmentFile=/etc/autodetect/probe-ru.env
+WorkingDirectory=/var/lib/autodetect
+ExecStart=/opt/autodetect/autodetect -config /etc/autodetect/probe-ru.yaml probe
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

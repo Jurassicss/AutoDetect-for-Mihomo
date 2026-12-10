@@ -1,0 +1,40 @@
+public_url: "https://dns.example.com"
+listen: "0.0.0.0:8080"
+admin_listen: "127.0.0.1:8081"
+database_url: "postgres://autodetect:${POSTGRES_PASSWORD}@db:5432/autodetect?sslmode=disable"
+upstreams:
+  - "1.1.1.1:53"
+  - "8.8.8.8:53"
+doh_token_env: "AUTODETECT_DOH_TOKEN"
+admin_token_env: "AUTODETECT_ADMIN_TOKEN"
+rules_dir: "./data/rules"
+# При необходимости смонтируйте MMDB read-only и задайте путь внутри контейнера.
+# Файл предоставляется оператором, автоматически не скачивается.
+geoip_db_path: ""
+filters:
+  exclude:
+    tld: [ru, рф, su]
+    countries: [RU]
+    domain_suffixes: [local, lan, home.arpa]
+    domains: []
+    cidr: []
+  include:
+    domains: []
+    domain_suffixes: []
+    cidr: []
+# Опционально. Установите URL/токен в окружение контейнера отдельно от Git.
+verification:
+  enabled: false
+  recheck_interval_seconds: 86400
+  candidate_interval_seconds: 2
+  confirmation_interval_seconds: 2
+  error_interval_seconds: 60
+  minimum_spacing_seconds: 2 # до 8 проверок одновременно; включайте только с российским выходом
+subscription:
+  enabled: false
+  upstream_url_env: "AUTODETECT_SUBSCRIPTION_UPSTREAM_URL"
+  token_env: "AUTODETECT_SUBSCRIPTION_TOKEN"
+  proxy_group: "PROXY"
+  provider_interval: 300
+  enable_ip_rules: false
+  enable_dns: false
